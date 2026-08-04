@@ -178,11 +178,8 @@ export default function Cart() {
             height={900}
             role="img"
             aria-label={cart.alt}
-            className="bleed"
-            style={{
-              backgroundColor: 'var(--bone)',
-              objectPosition: '32% 46%',
-            }}
+            className="bleed cart-frame"
+            style={{ backgroundColor: 'var(--bone)' }}
           />
         ) : (
           <Image
@@ -190,8 +187,7 @@ export default function Cart() {
             alt={cart.alt}
             fill
             sizes="100vw"
-            className="object-cover"
-            style={{ objectPosition: '32% 46%' }}
+            className="cart-frame object-cover"
             placeholder="blur"
             blurDataURL={BLUR.cart}
             loading="lazy"

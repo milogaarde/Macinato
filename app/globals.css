@@ -257,6 +257,22 @@
     );
   }
 
+  /*
+    The cart frame. On desktop the glass panel owns the right half, so the
+    frame is biased left to keep the cart (and the wordmark on its panel) clear
+    of it. On a phone the panel sits over the middle, so centre is correct —
+    biasing there just crops to studio floor.
+  */
+  .cart-frame {
+    object-position: 50% 42%;
+  }
+
+  @media (min-width: 1024px) {
+    .cart-frame {
+      object-position: 32% 46%;
+    }
+  }
+
   /* Media that fills its section edge to edge, behind everything. */
   .bleed {
     position: absolute;
