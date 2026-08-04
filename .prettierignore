@@ -1,0 +1,6 @@
+.next
+node_modules
+out
+public/journey
+public/brand
+package-lock.json
