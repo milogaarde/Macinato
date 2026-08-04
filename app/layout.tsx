@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter_Tight } from 'next/font/google';
-import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SmoothScroll from '@/components/SmoothScroll';
@@ -126,10 +125,16 @@ export default function RootLayout({
         {/* Grain sits above everything except the header and the overlay. */}
         <div className="grain" aria-hidden="true" />
 
-        <Script
-          id="ld-business"
+        {/*
+          A plain <script>, not next/script.
+
+          `strategy="afterInteractive"` injects the tag on hydration, so the
+          structured data is absent from the server-rendered HTML — which is
+          exactly where crawlers look for it. A bare tag in a server component
+          ships inside the document.
+        */}
+        <script
           type="application/ld+json"
-          strategy="afterInteractive"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </body>

@@ -40,7 +40,7 @@ export const site = {
       city: 'København S',
       country: 'Danmark',
     },
-    cvr: '43 91 26 08',
+    cvr: '46 10 46 76',
     instagram: {
       label: 'Instagram',
       handle: '@macinato.dk',
