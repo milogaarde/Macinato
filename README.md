@@ -123,6 +123,9 @@ server, so the two can never disagree.
 
 ## Pushing to GitHub
 
+> **Going live on macinato.dk: see [DEPLOY.md](DEPLOY.md)** for the full
+> four-step sequence (push → Vercel → DNS → email).
+
 The repository is initialised and fully committed on `main`, but **not yet
 pushed** — this machine has no GitHub credentials. Create the repo and push:
 
