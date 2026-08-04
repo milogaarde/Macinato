@@ -121,6 +121,29 @@ server, so the two can never disagree.
 
 ---
 
+## Pushing to GitHub
+
+The repository is initialised and fully committed on `main`, but **not yet
+pushed** — this machine has no GitHub credentials. Create the repo and push:
+
+```bash
+gh repo create macinato --public --source=. --remote=origin --push
+```
+
+Or without the `gh` CLI: create an empty public repo named `macinato` on
+github.com, then:
+
+```bash
+git remote add origin git@github.com:USERNAME/macinato.git && git push -u origin main
+```
+
+Note the repo carries ~13 MB of media in `public/journey`. That is fine for
+GitHub, but if you would rather keep it out of git history, move those files to
+a CDN or Vercel Blob and adjust the paths in `content/site.ts` and the journey
+components.
+
+---
+
 ## Deploying
 
 ### Vercel (one click)
