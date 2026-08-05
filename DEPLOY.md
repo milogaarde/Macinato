@@ -11,7 +11,18 @@ already done — run them from this folder.
 
 ## 1 — Push to GitHub
 
-Create an **empty public repo named `macinato`** at
+**The short way.** Sign in once, then run the script — it creates the repo and
+pushes in one go:
+
+```bash
+gh auth login --web --git-protocol https
+./scripts/push-to-github.sh
+```
+
+The script refuses to run on a dirty tree or without auth, so it cannot push
+something you haven't tested.
+
+**The manual way.** Create an **empty public repo named `macinato`** at
 https://github.com/new — no README, no .gitignore, no licence (the repo
 already has all three).
 
@@ -107,13 +118,12 @@ The business details in [`content/site.ts`](content/site.ts) are placeholders I
 invented, and some of them are in the structured data Google reads:
 
 - address — `Kigkurren 8, 2300 København S`
-- **CVR-nummer — `43 91 26 08`**
 - phone — `+45 31 42 88 07`
 - Instagram — `@macinato.dk`
 - all twelve partner names on `/partnere`
 
-Replace them before the site is public. A wrong CVR on a live Danish business
-site is a real problem, not a cosmetic one.
+The CVR is real (`46 10 46 76`, in the JSON-LD as `DK46104676`). The rest above
+are still invented, and the address is in the structured data Google reads.
 
 ---
 

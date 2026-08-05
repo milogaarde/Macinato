@@ -127,11 +127,16 @@ server, so the two can never disagree.
 > four-step sequence (push → Vercel → DNS → email).
 
 The repository is initialised and fully committed on `main`, but **not yet
-pushed** — this machine has no GitHub credentials. Create the repo and push:
+pushed** — this machine has no GitHub credentials. Sign in once, then run the
+script:
 
 ```bash
-gh repo create macinato --public --source=. --remote=origin --push
+gh auth login --web --git-protocol https
+./scripts/push-to-github.sh
 ```
+
+It creates the repo and pushes, and refuses to run on a dirty tree or without
+auth.
 
 Or without the `gh` CLI: create an empty public repo named `macinato` on
 github.com, then:

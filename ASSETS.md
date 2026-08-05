@@ -36,8 +36,12 @@ as `start_image`, which is why the video and its poster frame match).
 | `bags/bags.jpg`              | 16:9  | 2400 × 1350 | JPEG q3                    | The catalogue row                               |
 | `bags/bag-single.png`        | 3:4   | 1200 × 1600 | PNG + alpha                | Isolated bag, bottom-aligned                    |
 
-Total: **~13 MB**, of which the cart sequence is ~3.4 MB and is never fetched
-on first paint — see `components/journey/Cart.tsx`.
+Total: **~7 MB**, of which the transparent cart turntable is ~3.1 MB — see
+`components/apple/CartStage.tsx`.
+
+> The four transport stills, the old 90-frame cart sequence and the isolated
+> bag were removed in `9eaabf9` along with the components that used them. Their
+> prompts are kept below, and the files are recoverable from `cc7ab74`.
 
 ---
 
