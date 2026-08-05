@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import SiteChrome from '@/components/SiteChrome';
 import PageHeader from '@/components/ui/PageHeader';
 import ContactForm from '@/components/ui/ContactForm';
 import { site } from '@/content/site';
@@ -13,13 +14,13 @@ export const metadata: Metadata = {
 
 export default function KontaktPage() {
   return (
-    <>
+    <SiteChrome>
       <PageHeader
         eyebrow={page.eyebrow}
         headline={page.headline}
         intro={page.intro}
       />
       <ContactForm />
-    </>
+    </SiteChrome>
   );
 }

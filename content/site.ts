@@ -62,6 +62,62 @@ export const site = {
     cta: { label: 'Anmod om tilbud', href: '/kontakt' },
   },
 
+  /**
+   * Front page — Apple product-page idiom.
+   *
+   * One idea per stop: a headline, one image, and at most one line. If a
+   * sentence doesn't fit on one line at a comfortable width, it is too long
+   * for this page and belongs on an interior page instead.
+   */
+  front: {
+    hero: {
+      headline: 'Barista at your fingertip.',
+      line: 'Specialkaffe fra vognen, serveret hvor I er.',
+      cta: { label: 'Book vognen', href: '/kontakt' },
+    },
+    stops: [
+      {
+        id: 'vognen',
+        headline: 'Vognen kommer til jer.',
+        line: 'Opbygget på under en time. I skal ikke andet end at åbne døren.',
+        media: { type: 'image', src: '/journey/cart/cart-event.jpg' },
+        alt: 'Den mobile kaffevogn sat op til et arrangement i en lys sal med høje vinduer.',
+        luma: 'light',
+      },
+      {
+        id: 'hoesten',
+        headline: 'Plukket i hånden.',
+        line: 'Kun det modne bær kommer med.',
+        media: {
+          type: 'video',
+          src: '/journey/harvest/harvest.mp4',
+          srcSmall: '/journey/harvest/harvest-960.mp4',
+          poster: '/journey/harvest/harvest-poster.jpg',
+        },
+        alt: 'Modne røde kaffebær plukkes i hånden på en plantage i Sydamerika ved solopgang.',
+        luma: 'dark',
+      },
+      {
+        id: 'koppen',
+        headline: 'Tre kaffer at vælge imellem.',
+        line: 'Espresso, filter og koffeinfri — ristet hos små nordiske brænderier.',
+        media: { type: 'image', src: '/journey/bags/bags.jpg' },
+        alt: 'Fem sandfarvede kraftpapirsposer med kaffe på række i blødt sidelys.',
+        luma: 'light',
+      },
+    ],
+    about: {
+      id: 'om-os',
+      headline: 'En vogn og fire par hænder.',
+      line: 'Vi kører den ud, står bag disken hele dagen og tager opvasken med hjem.',
+    },
+    close: {
+      headline: 'Lad os komme forbi.',
+      line: 'Fortæl os om dagen, så vender vi tilbage inden for én arbejdsdag.',
+      cta: { label: 'Anmod om tilbud', href: '/kontakt' },
+    },
+  },
+
   journey: {
     harvest: {
       id: 'hoesten',

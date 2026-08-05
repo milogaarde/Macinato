@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter_Tight } from 'next/font/google';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import SmoothScroll from '@/components/SmoothScroll';
 import { JourneyStage } from '@/components/JourneyStage';
 import { site } from '@/content/site';
@@ -117,13 +115,8 @@ export default function RootLayout({
 
         <JourneyStage>
           <SmoothScroll />
-          <Header />
           <main id="indhold">{children}</main>
-          <Footer />
         </JourneyStage>
-
-        {/* Grain sits above everything except the header and the overlay. */}
-        <div className="grain" aria-hidden="true" />
 
         {/*
           A plain <script>, not next/script.

@@ -1,44 +1,131 @@
-import Hero from '@/components/journey/Hero';
-import Harvest from '@/components/journey/Harvest';
-import Transport from '@/components/journey/Transport';
-import Cart from '@/components/journey/Cart';
-import Bags from '@/components/journey/Bags';
-import CenterObject from '@/components/journey/CenterObject';
-import ContactForm from '@/components/ui/ContactForm';
+import Link from 'next/link';
+import ApNav from '@/components/apple/ApNav';
+import RingCursor from '@/components/apple/RingCursor';
+import CartStage from '@/components/apple/CartStage';
+import Stop, { type StopMedia } from '@/components/apple/Stop';
+import ApReveal from '@/components/apple/ApReveal';
 import { site } from '@/content/site';
+import { BLUR } from '@/lib/blur';
+import '@/app/apple.css';
 
 /**
- * The scroll journey: farm → road → the cart → the cup, closing on the
- * enquiry form so a visitor can book without leaving the page.
+ * Front page, in Apple's product-page idiom.
  *
- * Two things make this read as one continuous movement rather than a stack of
- * five blocks:
+ * One idea per viewport. Content locked to a narrow centred column over
+ * full-bleed inset media. Sections stitched with colour and negative space —
+ * no rules, no borders, no shadows.
  *
- *  - <JourneyStage> tweens the page background as the scroll crosses each
- *    section, so the colour never snaps.
- *  - <CenterObject> is a single bag fixed at the centre of the viewport that
- *    turns and shifts across the whole `#journey` range, so every section is
- *    the same object seen from a different point in the trip.
+ * The cart is the only thing that moves of its own accord, and it moves only
+ * because you scroll: <CartStage> reads scroll position and resolves it to a
+ * frame, a position and a scale, travelling from the hero and settling into
+ * About Us.
  */
+
+const blurFor: Record<string, string> = {
+  '/journey/cart/cart-event.jpg': BLUR.cart,
+  '/journey/harvest/harvest-poster.jpg': BLUR.harvest,
+  '/journey/bags/bags.jpg': BLUR.bags,
+};
+
 export default function HomePage() {
+  const { hero, stops, about, close } = site.front;
+
   return (
-    <>
-      <Hero />
+    <div className="ap">
+      <RingCursor />
+      <ApNav />
+      <CartStage />
 
-      <div id="journey" className="relative">
-        <CenterObject />
-        <Harvest />
-        <Transport />
-        <Cart />
-        <Bags />
-      </div>
+      {/* ---- Hero ---- */}
+      <section
+        data-luma="dark"
+        aria-labelledby="hero-h"
+        className="relative flex h-[100svh] items-start justify-center overflow-hidden"
+        style={{ background: 'var(--ap-black)' }}
+      >
+        <div className="ap-col ap-col--hero relative z-10 px-6 pt-[13vh]">
+          <ApReveal>
+            <h1 id="hero-h" className="ap-display ap-h1">
+              {hero.headline}
+            </h1>
+          </ApReveal>
 
-      <ContactForm
-        id="booking"
-        eyebrow="05 — Booking"
-        headline={site.pages.kontakt.headline}
-        intro={site.pages.kontakt.intro}
+          <ApReveal delay={120}>
+            <p className="ap-body mx-auto mt-8">{hero.line}</p>
+          </ApReveal>
+
+          <ApReveal delay={240}>
+            <div className="mt-9">
+              <Link href={hero.cta.href} className="ap-glass">
+                {hero.cta.label}
+              </Link>
+            </div>
+          </ApReveal>
+        </div>
+      </section>
+
+      {/* ---- About Us — where the cart settles ---- */}
+      <section
+        id={about.id}
+        data-luma="dark"
+        aria-labelledby="about-h"
+        className="relative flex h-[100svh] items-end justify-center overflow-hidden"
+        style={{ background: 'var(--ap-black)' }}
+      >
+        <div className="ap-col relative z-10 px-6 pb-[14vh]">
+          <ApReveal>
+            <h2 id="about-h" className="ap-display ap-h2">
+              {about.headline}
+            </h2>
+          </ApReveal>
+          <ApReveal delay={120}>
+            <p className="ap-body mx-auto mt-7">{about.line}</p>
+          </ApReveal>
+        </div>
+      </section>
+
+      {/* ---- One idea per stop ---- */}
+      <Stop
+        {...stops[0]!}
+        media={stops[0]!.media as StopMedia}
+        blurDataURL={blurFor[stops[0]!.media.src]}
       />
-    </>
+      <Stop
+        {...stops[1]!}
+        media={stops[1]!.media as StopMedia}
+        blurDataURL={blurFor['/journey/harvest/harvest-poster.jpg']}
+      />
+      <Stop
+        {...stops[2]!}
+        media={stops[2]!.media as StopMedia}
+        blurDataURL={blurFor[stops[2]!.media.src]}
+      />
+
+      {/* ---- Close ---- */}
+      <section
+        data-luma="dark"
+        aria-labelledby="close-h"
+        className="relative flex h-[100svh] items-center justify-center"
+        style={{ background: 'var(--ap-black)' }}
+      >
+        <div className="ap-col px-6">
+          <ApReveal>
+            <h2 id="close-h" className="ap-display ap-h2">
+              {close.headline}
+            </h2>
+          </ApReveal>
+          <ApReveal delay={120}>
+            <p className="ap-body mx-auto mt-7">{close.line}</p>
+          </ApReveal>
+          <ApReveal delay={240}>
+            <div className="mt-9">
+              <Link href={close.cta.href} className="ap-glass">
+                {close.cta.label}
+              </Link>
+            </div>
+          </ApReveal>
+        </div>
+      </section>
+    </div>
   );
 }

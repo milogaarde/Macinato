@@ -1,0 +1,362 @@
+/* ---------------------------------------------------------------------------
+   Front page — Apple product-page idiom.
+
+   Scoped to `.ap` so the interior pages keep the original brand system
+   untouched. Everything here follows one rule: if it isn't the headline, the
+   image, or the cart, it doesn't exist.
+--------------------------------------------------------------------------- */
+
+.ap {
+  /* Extremes only. No mid-grey. */
+  --ap-black: #060605;
+  --ap-white: #fafaf8;
+
+  /* The only saturation on the page is the coffee itself. */
+  --ap-accent: #b08968;
+
+  /* Media sits inset from the viewport with a soft radius. */
+  --ap-gap: 14px;
+  --ap-radius: 24px;
+
+  --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  background: var(--ap-black);
+  color: var(--ap-white);
+}
+
+/* Arial Black is the display face. It is a system font on macOS and Windows;
+   the stack degrades to the heaviest grotesque available elsewhere. */
+.ap-display {
+  font-family:
+    'Arial Black', 'Arial Bold', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.94;
+  text-wrap: balance;
+}
+
+.ap-h1 {
+  font-size: clamp(2.1rem, 5.2vw, 5.4rem);
+}
+
+/* The hero headline gets a wider measure so it sets on two lines, which is
+   what keeps the text block clear of the cart's band below it. */
+.ap-col--hero {
+  width: min(94vw, 62rem);
+}
+
+.ap-h2 {
+  font-size: clamp(2.25rem, 7vw, 7rem);
+}
+
+/*
+  The size gap between headline and body is the point. Body copy is small,
+  quiet and low-contrast — it should never compete for the same attention.
+*/
+.ap-body {
+  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+  line-height: 1.75;
+  letter-spacing: 0.005em;
+  color: color-mix(in srgb, var(--ap-white) 58%, transparent);
+  max-width: 34ch;
+}
+
+.ap-body-on-light {
+  color: color-mix(in srgb, var(--ap-black) 55%, transparent);
+}
+
+/* Content is locked to a narrow centred column even when media is full-bleed. */
+.ap-col {
+  width: min(92vw, 46rem);
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* ---------------------------------------------------------------------------
+   Media
+--------------------------------------------------------------------------- */
+
+.ap-media {
+  position: absolute;
+  inset: var(--ap-gap);
+  border-radius: var(--ap-radius);
+  overflow: hidden;
+  /* Corner-clipping a transformed child needs its own paint layer in Safari. */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.ap-media img,
+.ap-media video,
+.ap-media canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------------------------------------------------------------------------
+   Frosted display type
+   Where a headline sits over media it is rendered as real frosted glass —
+   the backdrop is genuinely blurred behind the letterforms, not faked with
+   opacity. `background-clip: text` on a blurred layer keeps it readable.
+--------------------------------------------------------------------------- */
+
+.ap-frost-ink {
+  color: color-mix(in srgb, var(--ap-white) 96%, transparent);
+  /* The diffuse glow that separates the type from whatever is behind it. */
+  text-shadow: 0 0 60px rgb(0 0 0 / 50%);
+}
+
+.ap-frost {
+  position: relative;
+  display: inline-block;
+  color: color-mix(in srgb, var(--ap-white) 92%, transparent);
+  text-shadow: 0 0 60px rgb(0 0 0 / 45%);
+}
+
+.ap-frost::before {
+  content: '';
+  position: absolute;
+  inset: -0.55em -0.8em;
+  z-index: -1;
+  backdrop-filter: blur(34px) saturate(0.9) brightness(0.7);
+  -webkit-backdrop-filter: blur(34px) saturate(0.9) brightness(0.7);
+  /*
+    Feathered hard on both axes so the pane dissolves into the media instead of
+    reading as a card. The page has no borders and no shadows; a glass panel
+    with a visible edge would be exactly that.
+  */
+  mask-image: radial-gradient(85% 70% at 50% 50%, #000 18%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    85% 70% at 50% 50%,
+    #000 18%,
+    transparent 78%
+  );
+}
+
+/*
+  The same frosted pane, but sized to a whole column rather than one line — so
+  the supporting copy under a headline is legible over bright media too. White
+  at 58% over a sunlit photograph is not a contrast decision, it is an unread
+  line.
+*/
+.ap-frostbox {
+  position: relative;
+  isolation: isolate;
+}
+
+.ap-frostbox::before {
+  content: '';
+  position: absolute;
+  inset: -2.2em -2.6em;
+  z-index: -1;
+  backdrop-filter: blur(34px) saturate(0.9) brightness(0.62);
+  -webkit-backdrop-filter: blur(34px) saturate(0.9) brightness(0.62);
+  mask-image: radial-gradient(72% 62% at 50% 50%, #000 22%, transparent 76%);
+  -webkit-mask-image: radial-gradient(
+    72% 62% at 50% 50%,
+    #000 22%,
+    transparent 76%
+  );
+}
+
+/* Over media the quiet line still has to clear 4.5:1, so it sits brighter
+   than it does on the flat black sections. */
+.ap-frostbox .ap-body {
+  color: color-mix(in srgb, var(--ap-white) 86%, transparent);
+  text-shadow: 0 1px 24px rgb(0 0 0 / 55%);
+}
+
+/* ---------------------------------------------------------------------------
+   Nav — slim, translucent, blurred, always present.
+--------------------------------------------------------------------------- */
+
+.ap-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 3vw, 2.5rem);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  background: color-mix(in srgb, var(--ap-black) 62%, transparent);
+  transition:
+    background 600ms var(--ap-ease),
+    color 600ms var(--ap-ease);
+  color: var(--ap-white);
+}
+
+/* Darkens as it passes over light media. */
+.ap-nav[data-over='light'] {
+  background: color-mix(in srgb, var(--ap-black) 82%, transparent);
+}
+
+.ap-nav a,
+.ap-nav button {
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: inherit;
+  opacity: 0.85;
+  transition: opacity 400ms var(--ap-ease);
+}
+
+.ap-nav a:hover,
+.ap-nav button:hover {
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   Liquid Glass button
+   Translucent fill, real backdrop blur, a hairline edge that catches light,
+   a specular highlight across the top, and depth on hover and press.
+--------------------------------------------------------------------------- */
+
+.ap-glass {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.62rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  letter-spacing: -0.01em;
+  color: var(--ap-white);
+  isolation: isolate;
+  background: color-mix(in srgb, var(--ap-white) 14%, transparent);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--ap-white) 40%, transparent),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--ap-black) 22%, transparent),
+    0 1px 2px rgb(0 0 0 / 18%);
+  transition:
+    transform 600ms var(--ap-ease),
+    background 600ms var(--ap-ease),
+    box-shadow 600ms var(--ap-ease);
+  will-change: transform;
+}
+
+/* Specular sweep across the upper half. */
+.ap-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--ap-white) 26%, transparent) 0%,
+    transparent 52%
+  );
+}
+
+.ap-glass:hover {
+  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--ap-white) 22%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--ap-white) 55%, transparent),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--ap-black) 22%, transparent),
+    0 6px 20px rgb(0 0 0 / 22%);
+}
+
+.ap-glass:active {
+  transform: translateY(0) scale(0.98);
+  transition-duration: 140ms;
+}
+
+/* On light media the same button inverts its ink. */
+.ap-glass[data-on='light'] {
+  color: var(--ap-black);
+  background: color-mix(in srgb, var(--ap-white) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 0 color-mix(in srgb, var(--ap-white) 85%, transparent),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--ap-black) 10%, transparent),
+    0 1px 2px rgb(0 0 0 / 10%);
+}
+
+/* ---------------------------------------------------------------------------
+   Cursor — a thin ring that lags the pointer.
+--------------------------------------------------------------------------- */
+
+.ap-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--ap-white) 70%, transparent);
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition:
+    width 500ms var(--ap-ease),
+    height 500ms var(--ap-ease),
+    margin 500ms var(--ap-ease),
+    opacity 400ms var(--ap-ease),
+    border-color 400ms var(--ap-ease);
+  will-change: transform;
+}
+
+.ap-cursor[data-state='hover'] {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  border-color: color-mix(in srgb, var(--ap-white) 40%, transparent);
+}
+
+.ap-cursor[data-state='down'] {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+}
+
+/* Only hide the system cursor where a real pointer exists. */
+@media (hover: hover) and (pointer: fine) {
+  .ap-cursor-active,
+  .ap-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Entrances — fade and rise, low amplitude, ease-out, no bounce.
+--------------------------------------------------------------------------- */
+
+.ap-rise {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.ap-rise[data-in='true'] {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 700ms var(--ap-ease),
+    transform 700ms var(--ap-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-rise,
+  .ap-rise[data-in='true'] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 200ms linear;
+  }
+
+  .ap-cursor {
+    display: none;
+  }
+
+  .ap-glass,
+  .ap-nav {
+    transition-duration: 200ms;
+  }
+}
