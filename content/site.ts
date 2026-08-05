@@ -56,12 +56,6 @@ export const site = {
     { label: 'Om os', href: '/om-os' },
   ] satisfies NavItem[],
 
-  hero: {
-    headline: 'Barista at your fingertip.',
-    sub: 'Specialkaffe fra vognen, serveret hvor I er.',
-    cta: { label: 'Anmod om tilbud', href: '/kontakt' },
-  },
-
   /**
    * Front page — Apple product-page idiom.
    *
@@ -115,85 +109,6 @@ export const site = {
       headline: 'Lad os komme forbi.',
       line: 'Fortæl os om dagen, så vender vi tilbage inden for én arbejdsdag.',
       cta: { label: 'Anmod om tilbud', href: '/kontakt' },
-    },
-  },
-
-  journey: {
-    harvest: {
-      id: 'hoesten',
-      eyebrow: '01 — Oprindelse',
-      headline: 'Plukket i hånden.',
-      body: [
-        'Vores kaffe vokser mellem 1.400 og 2.100 meter over havet på skrænterne i Colombia og Brasilien. Højden gør modningen langsom, og den langsomme modning er hele grunden til, at bønnen får sødme.',
-        'Hver kirsebær plukkes i hånden, og kun det modne bær kommer med. Samme gren høstes tre og fire gange hen over sæsonen. Hvert parti kan spores tilbage til den gård, det kom fra.',
-      ],
-      alt: 'Kaffeplantage i Sydamerika ved solopgang. Modne røde kaffebær plukkes i hånden ned i en flettet kurv, mens morgentåge driver gennem dalen nedenfor.',
-    },
-    transport: {
-      id: 'rejsen',
-      eyebrow: '02 — Rejsen',
-      headline: 'Fra bjerg til havn.',
-      body: [
-        'De grønne bønner hviler, sorteres og pakkes i jutesække. Jute ånder — det er derfor, vi stadig bruger den.',
-        'Sækkene køres ned ad bjerget, ud til havnen og videre i containere, der kan trække vejret. Kaffen er i Danmark få uger efter høst. Ikke få år.',
-      ],
-      alt: 'Kaffens rejse fra bjerg til havn.',
-      /** The four frames of the horizontal strip, in travel order. */
-      strip: [
-        {
-          src: '/journey/transport/strip-01.jpg',
-          alt: 'Stablede jutesække med kaffe i et dunkelt lager. Støv driver gennem en stribe lys.',
-        },
-        {
-          src: '/journey/transport/strip-02.jpg',
-          alt: 'En slidt lastbil læsset med kaffesække på en rød grusvej i bjergene med en grøn dal bagved.',
-        },
-        {
-          src: '/journey/transport/strip-03.jpg',
-          alt: 'Kaffesække på en palle i en travl havn i skumringen med kraner i silhuet.',
-        },
-        {
-          src: '/journey/transport/strip-04.jpg',
-          alt: 'Et containerskib til havs i fladt gråblåt lys med en lav horisont.',
-        },
-      ],
-    },
-    cart: {
-      id: 'vognen',
-      eyebrow: '03 — Vognen',
-      headline: 'Vognen holder klar.',
-      body: [
-        'Hele baren kører på ét sæt hjul. Kværn, maskine, vand og kopper står klar, og vi bygger op på under en time — indendørs, i en gård eller i en lade uden strøm.',
-        'To baristaer står bag disken hele dagen. Vi skænker, vi rydder op efter os, og vi kører igen uden at have flyttet en eneste af jeres møbler.',
-      ],
-      alt: 'Mobil kaffevogn med egetræsdisk og blank espressomaskine sat op indendørs til et arrangement i blødt sidelys.',
-      stats: [
-        { value: 45, suffix: ' min.', label: 'fra ankomst til første kop' },
-        { value: 600, suffix: '', label: 'kopper på en dag' },
-        { value: 2, suffix: '', label: 'baristaer med hver gang' },
-      ],
-    },
-    bags: {
-      id: 'posen',
-      eyebrow: '04 — I koppen',
-      headline: 'Tre kaffer at vælge imellem.',
-      alt: 'Fem sandfarvede kraftpapirsposer med kaffe står side om side på række i blødt sidelys mod en varm beige baggrund.',
-      alt_single:
-        'En enkelt sandfarvet kraftpapirspose med kaffe, fritlagt mod en gennemsigtig baggrund.',
-      roasts: [
-        {
-          name: 'Espresso',
-          note: 'Mørk chokolade, moden blomme, lang og rund afslutning.',
-        },
-        {
-          name: 'Filter',
-          note: 'Nektarin, hvid blomst, klar syre og et tørt eftersmag.',
-        },
-        {
-          name: 'Koffeinfri',
-          note: 'Bagt æble, rørsukker, blødt op uden at miste krop.',
-        },
-      ],
     },
   },
 

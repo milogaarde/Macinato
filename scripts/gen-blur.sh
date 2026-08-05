@@ -20,10 +20,8 @@ blur() {
   echo ""
   echo "export const BLUR = {"
   echo "  harvest: '$(blur public/journey/harvest/harvest-poster.jpg 12 7)',"
-  echo "  transport: '$(blur public/journey/transport/strip-01.jpg 12 8)',"
   echo "  cart: '$(blur public/journey/cart/cart-poster.jpg 12 7)',"
   echo "  bags: '$(blur public/journey/bags/bags.jpg 12 7)',"
-  echo "  bagSingle: '$(blur public/journey/bags/bag-single.png 9 12)',"
   echo "} as const;"
 } > lib/blur.ts
 

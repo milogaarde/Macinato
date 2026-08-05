@@ -50,7 +50,7 @@ export default function OpengraphImage() {
           maxWidth: '90%',
         }}
       >
-        {site.hero.headline}
+        {site.front.hero.headline}
       </div>
 
       <div
@@ -63,7 +63,7 @@ export default function OpengraphImage() {
           color: '#0a0707',
         }}
       >
-        <span>{site.hero.sub}</span>
+        <span>{site.front.hero.line}</span>
         <span style={{ color: '#b08968' }}>macinato.dk</span>
       </div>
     </div>,
