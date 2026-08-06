@@ -43,7 +43,7 @@ export default function HomePage() {
         className="relative flex h-[100svh] items-start justify-center overflow-hidden"
         style={{ background: 'var(--ap-black)' }}
       >
-        <div className="ap-col ap-col--hero relative z-10 px-6 pt-[13vh]">
+        <div className="ap-col ap-col--hero relative z-10 px-6 pt-[8vh]">
           <ApReveal>
             <h1 id="hero-h" className="ap-display ap-h1">
               {hero.headline}
@@ -51,12 +51,12 @@ export default function HomePage() {
           </ApReveal>
 
           <ApReveal delay={120}>
-            <p className="ap-body mx-auto mt-8">{hero.line}</p>
+            <p className="ap-body mx-auto mt-5">{hero.line}</p>
           </ApReveal>
 
           <ApReveal delay={240}>
-            <div className="mt-9">
-              <Link href={hero.cta.href} className="ap-glass">
+            <div className="mt-6">
+              <Link href={hero.cta.href} className="ap-glass" data-hero-cta>
                 {hero.cta.label}
               </Link>
             </div>

@@ -36,15 +36,11 @@
 }
 
 .ap-h1 {
-  font-size: clamp(2.1rem, 5.2vw, 5.4rem);
+  font-size: clamp(2.4rem, 6.4vw, 6.8rem);
 }
 
 /* The hero headline gets a wider measure so it sets on two lines, which is
    what keeps the text block clear of the cart's band below it. */
-.ap-col--hero {
-  width: min(94vw, 62rem);
-}
-
 .ap-h2 {
   font-size: clamp(2.25rem, 7vw, 7rem);
 }
@@ -54,7 +50,7 @@
   quiet and low-contrast — it should never compete for the same attention.
 */
 .ap-body {
-  font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.15rem);
   line-height: 1.75;
   letter-spacing: 0.005em;
   color: color-mix(in srgb, var(--ap-white) 58%, transparent);
@@ -70,6 +66,19 @@
   width: min(92vw, 46rem);
   margin-inline: auto;
   text-align: center;
+}
+
+/*
+  The hero measure. 62rem is the band that yields exactly two lines at every
+  size the headline is set at — measured, not guessed: below ~900px it breaks
+  to three at the capped 109px type, above ~1100px it collapses to one at
+  1440's 92px.
+
+  Must come after `.ap-col`: same specificity, so source order decides, and
+  declared before it this rule silently lost.
+*/
+.ap-col--hero {
+  width: min(94vw, 62rem);
 }
 
 /* ---------------------------------------------------------------------------
