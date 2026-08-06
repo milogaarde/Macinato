@@ -31,15 +31,24 @@ export const site = {
 
   contact: {
     email: 'milogaarde@gmail.com',
-    phone: '+45 31 42 88 07',
+    phone: '+45 25 36 18 87',
     /** Pretty form for display; `phone` stays E.164 for tel: links. */
-    phoneDisplay: '+45 31 42 88 07',
+    phoneDisplay: '+45 25 36 18 87',
     cvr: '46 10 46 76',
     instagram: {
       label: 'Instagram',
-      handle: '@macinato.dk',
-      href: 'https://instagram.com/macinato.dk',
+      handle: '@macinato_coffee',
+      href: 'https://instagram.com/macinato_coffee',
     },
+  },
+
+  /**
+   * Temporary site-wide notice. Delete this block (and the <NoticeBar /> in
+   * app/layout.tsx) once Macinato is trading — nothing else references it.
+   */
+  notice: {
+    text: 'Bemærk: Vi er endnu ikke i drift, og hjemmesiden er stadig under opbygning. Det er derfor ikke muligt at booke arrangementer lige nu. Tak for jeres tålmodighed!',
+    dismissLabel: 'Luk besked',
   },
 
   nav: [

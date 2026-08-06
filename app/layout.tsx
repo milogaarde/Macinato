@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter_Tight } from 'next/font/google';
 import SmoothScroll from '@/components/SmoothScroll';
+import NoticeBar from '@/components/NoticeBar';
 import { JourneyStage } from '@/components/JourneyStage';
 import { site } from '@/content/site';
 import './globals.css';
@@ -113,6 +114,9 @@ export default function RootLayout({
           <SmoothScroll />
           <main id="indhold">{children}</main>
         </JourneyStage>
+
+        {/* Temporary — remove with `site.notice` once Macinato is trading. */}
+        <NoticeBar />
 
         {/*
           A plain <script>, not next/script.

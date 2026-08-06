@@ -429,3 +429,79 @@
     transition: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Temporary notice bar
+   Deliberately off-palette. Neon lime on near-black reads at ~17:1, so the
+   one thing on the site that must not be missed is also the most legible.
+   Lives in globals.css because it appears on both layouts.
+--------------------------------------------------------------------------- */
+
+.notice-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+  background: #ccff00;
+  color: #0a0707;
+  animation: notice-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes notice-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.notice-bar__text {
+  margin: 0;
+  max-width: 78ch;
+  font-size: clamp(0.76rem, 1.05vw, 0.86rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+
+.notice-bar__close {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  color: inherit;
+  cursor: pointer;
+  transition: background 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.notice-bar__close:hover {
+  background: rgb(10 7 7 / 12%);
+}
+
+.notice-bar__close:focus-visible {
+  outline: 2px solid #0a0707;
+  outline-offset: 2px;
+}
+
+/* The front page hides the system cursor; the close control still needs to
+   read as clickable, so give it back there. */
+.ap-cursor-active .notice-bar__close {
+  cursor: pointer !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-bar {
+    animation: none;
+  }
+}
