@@ -68,7 +68,7 @@ export const site = {
    */
   front: {
     hero: {
-      headline: 'Barista at your fingertip.',
+      headline: 'Din barista. Lige ved hånden.',
       line: 'Specialkaffe fra vognen, serveret hvor I er.',
       cta: { label: 'Book vognen', href: '/kontakt' },
     },

@@ -56,7 +56,7 @@ export default function HomePage() {
 
           <ApReveal delay={240}>
             <div className="mt-6">
-              <Link href={hero.cta.href} className="ap-glass" data-hero-cta>
+              <Link href={hero.cta.href} className="ap-glass">
                 {hero.cta.label}
               </Link>
             </div>

@@ -26,9 +26,6 @@ const framePath = (index: number) =>
 /** Canvas backing-store size. The cart is square-ish with room to rotate. */
 const CANVAS = 1100;
 
-/** How far the cart's top sits above the CTA, so the button reads as behind it. */
-const OVERLAP = 28;
-
 export default function CartStage() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -116,21 +113,8 @@ export default function CartStage() {
       // Rotation is the frame index — a full turntable across the journey.
       draw(progress * (FRAME_COUNT - 1));
 
-      // Travel: the cart starts over the hero CTA, so the button sits behind it
-      // and is revealed as the cart moves away.
-      //
-      // Anchored to the button's real position rather than a viewport fraction:
-      // the headline rewraps between breakpoints, so any fixed fraction only
-      // frames correctly at the size it was tuned on.
-      const cta = document.querySelector<HTMLElement>('[data-hero-cta]');
-      const cartH = wrap.offsetHeight;
-      const startY = cta
-        ? cta.getBoundingClientRect().top +
-          window.scrollY -
-          OVERLAP -
-          viewportH / 2 +
-          cartH / 2
-        : viewportH * 0.06;
+      // Travel: sits below the hero headline, ends above the About Us copy.
+      const startY = viewportH * 0.29;
       const endY = -viewportH * 0.12;
       const y = startY + (endY - startY) * progress;
 
@@ -188,11 +172,11 @@ export default function CartStage() {
       aria-hidden="true"
       className="pointer-events-none fixed z-[40] will-change-transform"
       style={{
-        width: 'min(74vw, 26rem)',
+        width: 'min(78vw, 26rem)',
         aspectRatio: '1 / 1',
         // The stage is centred; `transform` above supplies the travel.
-        marginLeft: 'calc(min(74vw, 26rem) / -2)',
-        marginTop: 'calc(min(74vw, 26rem) / -2)',
+        marginLeft: 'calc(min(78vw, 26rem) / -2)',
+        marginTop: 'calc(min(78vw, 26rem) / -2)',
         left: '50%',
         top: '50%',
       }}

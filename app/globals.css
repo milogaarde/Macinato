@@ -16,16 +16,17 @@
   --leaf: #5a6b4f;
 
   /*
-     Clay is the secondary voice — eyebrows, sub-copy, small print. At its
-     brand value it only carries enough contrast on dark grounds (6.3:1 on
-     --ink, 2.8:1 on --bone, which fails WCAG AA outright).
+     The secondary voice — eyebrows, sub-copy, small print.
 
-     So clay is graded per surface instead of being one fixed value: the same
-     warm brown, deepened over light grounds and lifted over dark ones, with
-     every step verified at >= 4.5:1. See README § Design decisions.
+     On light grounds it is simply the ink: a warm brown here read as gold and
+     was not wanted. Hierarchy against body copy is carried by size and weight
+     instead of colour, which is the stricter version of the same idea.
+
+     On dark grounds it stays warm, because black on black is nothing. Those
+     values are graded per surface and each verified at >= 4.5:1.
   */
-  --clay-on-bone: #7a5a3e; /* 5.5:1 on --bone */
-  --clay-on-sand: #6a4e35; /* 4.8:1 on --sand */
+  --clay-on-bone: #0a0707; /* the ink — 17.8:1 on --bone */
+  --clay-on-sand: #0a0707; /* the ink — 12.7:1 on --sand */
   --clay-on-ink: #b08968; /* 6.3:1 on --ink  — the brand value */
   --clay-on-espresso: #c39b78; /* 5.4:1 on --espresso */
   --clay-on-leaf: #f4f1ec; /* 5.1:1 on --leaf */
