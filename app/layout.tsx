@@ -91,13 +91,9 @@ const jsonLd = {
   servesCuisine: 'Kaffe',
   priceRange: '$$',
   image: `${url}/opengraph-image`,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: site.contact.address.street,
-    postalCode: site.contact.address.postalCode,
-    addressLocality: site.contact.address.city,
-    addressCountry: 'DK',
-  },
+  // No street address is published — Macinato comes to you. Country and
+  // service area are stated instead, both of which are true.
+  address: { '@type': 'PostalAddress', addressCountry: 'DK' },
   areaServed: { '@type': 'Country', name: 'Danmark' },
   sameAs: [site.contact.instagram.href],
   vatID: `DK${site.contact.cvr.replace(/\s+/g, '')}`,

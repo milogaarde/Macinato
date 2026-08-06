@@ -34,12 +34,6 @@ export const site = {
     phone: '+45 31 42 88 07',
     /** Pretty form for display; `phone` stays E.164 for tel: links. */
     phoneDisplay: '+45 31 42 88 07',
-    address: {
-      street: 'Kigkurren 8',
-      postalCode: '2300',
-      city: 'København S',
-      country: 'Danmark',
-    },
     cvr: '46 10 46 76',
     instagram: {
       label: 'Instagram',
@@ -154,23 +148,14 @@ export const site = {
     },
     partnere: {
       eyebrow: 'Partnere',
-      headline: 'Dem vi laver det med.',
-      intro:
-        'Faste samarbejder — steder og folk, vi kommer tilbage til, fordi arbejdet holder.',
-      partners: [
-        'Kigkurren Kollektiv',
-        'Nordhavn Konferencecenter',
-        'Bureau Kastrup',
-        'Studio Frederiksberg',
-        'Havneholmen Events',
-        'Refshaleøen Hallerne',
-        'Værket Aarhus',
-        'Bryggen Bryllupper',
-        'Møller & Dahl',
-        'Nørrebro Madhus',
-        'Klint Arkitekter',
-        'Selskabslokalerne Valby',
-      ],
+      headline: 'Partnere.',
+      /**
+       * No partners are listed yet. Rather than invent names or ship an empty
+       * grid, the page says so — `PartnerGrid` renders this whenever
+       * `partners` is empty, so adding real names later needs no code change.
+       */
+      empty: 'Her er ikke noget at se endnu.',
+      partners: [] as readonly string[],
     },
     kontakt: {
       eyebrow: 'Kontakt',

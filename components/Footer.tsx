@@ -68,15 +68,7 @@ export default function Footer() {
       <div className="gutter flex flex-col gap-[clamp(2rem,5vw,3rem)] py-[clamp(2.5rem,5vw,4rem)]">
         <Logo variant="light" height={40} />
 
-        <div className="grid gap-6 text-[0.78rem] leading-[1.7] tracking-body text-muted sm:grid-cols-2 lg:grid-cols-4">
-          <address className="not-italic">
-            {contact.address.street}
-            <br />
-            {contact.address.postalCode} {contact.address.city}
-            <br />
-            {contact.address.country}
-          </address>
-
+        <div className="grid gap-6 text-[0.78rem] leading-[1.7] tracking-body text-muted sm:grid-cols-2 lg:grid-cols-3">
           <p>
             CVR-nr.
             <br />

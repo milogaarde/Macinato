@@ -8,18 +8,14 @@ const page = site.pages.partnere;
 
 export const metadata: Metadata = {
   title: 'Partnere',
-  description: page.intro,
+  description: page.empty,
   alternates: { canonical: '/partnere' },
 };
 
 export default function PartnerePage() {
   return (
     <SiteChrome>
-      <PageHeader
-        eyebrow={page.eyebrow}
-        headline={page.headline}
-        intro={page.intro}
-      />
+      <PageHeader eyebrow={page.eyebrow} headline={page.headline} />
       <PartnerGrid />
     </SiteChrome>
   );

@@ -7,11 +7,13 @@ import { site } from '@/content/site';
 import { gsap, EASE, prefersReducedMotion } from '@/lib/motion';
 
 /**
- * Partners set in type, not logos.
+ * Partners set in type, not logos — borrowed logo lockups would drag other
+ * brands' design languages onto the page and undo the restraint everywhere
+ * else. Names in the site's own typeface keep one voice.
  *
- * Twelve borrowed logo lockups would drag twelve other brands' design
- * languages onto the page and undo the restraint everywhere else. Names in
- * the site's own typeface keep one voice.
+ * With no partners listed the page says so rather than rendering an empty
+ * grid. Adding real names to `content/site.ts` brings the grid back with no
+ * code change.
  */
 export default function PartnerGrid() {
   const ref = useRef<HTMLElement>(null);
@@ -55,10 +57,25 @@ export default function PartnerGrid() {
     { scope: ref }
   );
 
+  const { partners, empty } = site.pages.partnere;
+
+  if (partners.length === 0) {
+    return (
+      <section ref={ref} className="gutter pb-[var(--section-y)]">
+        <p
+          data-partner
+          className="measure text-[clamp(1.25rem,2.4vw,2rem)] font-bold leading-[1.2] tracking-display text-muted"
+        >
+          {empty}
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section ref={ref} className="gutter pb-[var(--section-y)]">
       <ul className="grid gap-x-[clamp(2rem,5vw,5rem)] gap-y-[clamp(1.5rem,4vw,3.5rem)] sm:grid-cols-2 lg:grid-cols-3">
-        {site.pages.partnere.partners.map((partner) => (
+        {partners.map((partner) => (
           <li
             key={partner}
             data-partner
