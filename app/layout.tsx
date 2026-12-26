@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import SmoothScroll from '@/components/SmoothScroll';
 import NoticeBar from '@/components/NoticeBar';
 import { JourneyStage } from '@/components/JourneyStage';
@@ -112,6 +113,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <Analytics />
       </body>
     </html>
   );
