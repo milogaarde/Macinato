@@ -111,32 +111,6 @@
   width: min(94vw, 62rem);
 }
 
-.ap-scrap-meta {
-  position: relative;
-  display: inline-block;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
-  padding: 0.45rem 0.7rem;
-  background: rgb(255 255 255 / 62%);
-  color: color-mix(in srgb, var(--ap-white) 58%, transparent);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transform: rotate(-1.5deg);
-  box-shadow: 0 2px 0 rgb(10 7 7 / 8%);
-}
-
-.ap-scrap-meta::before {
-  position: absolute;
-  top: -0.5rem;
-  left: 50%;
-  width: 3.8rem;
-  height: 1rem;
-  content: '';
-  background: rgb(216 203 182 / 68%);
-  transform: translateX(-50%) rotate(2deg);
-}
-
 .ap-cart-stage {
   top: 50%;
   left: 50%;
@@ -372,9 +346,8 @@
   height: 26px;
   margin: -13px 0 0 -13px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--ap-white) 70%, transparent);
+  border: 1px solid rgb(10 7 7 / 78%);
   pointer-events: none;
-  mix-blend-mode: difference;
   transition:
     width 500ms var(--ap-ease),
     height 500ms var(--ap-ease),
@@ -388,7 +361,7 @@
   width: 58px;
   height: 58px;
   margin: -29px 0 0 -29px;
-  border-color: color-mix(in srgb, var(--ap-white) 40%, transparent);
+  border-color: rgb(10 7 7 / 48%);
 }
 
 .ap-cursor[data-state='down'] {

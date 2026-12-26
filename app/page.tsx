@@ -45,7 +45,6 @@ export default function HomePage() {
       >
         <div className="ap-col ap-col--hero relative z-10 px-6 pt-[8vh]">
           <ApReveal>
-            <p className="ap-scrap-meta">Macinato / kaffevogn på hjul</p>
             <h1 id="hero-h" className="ap-display ap-h1">
               {hero.headline}
             </h1>
