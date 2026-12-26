@@ -8,6 +8,7 @@
 --------------------------------------------------------------------------- */
 
 :root {
+  --font-display: 'Arial', 'Helvetica Neue', Helvetica, sans-serif;
   --ink: #0a0707;
   --bone: #f4f1ec;
   --sand: #d9cbb6;

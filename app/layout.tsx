@@ -1,27 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter_Tight } from 'next/font/google';
 import SmoothScroll from '@/components/SmoothScroll';
 import NoticeBar from '@/components/NoticeBar';
 import { JourneyStage } from '@/components/JourneyStage';
 import { site } from '@/content/site';
 import './globals.css';
-
-/**
- * Inter Tight, 400 and 700 only.
- *
- * The brief asked for Inter Tight or General Sans. Inter Tight is served by
- * next/font, which self-hosts the file and inlines the @font-face — no
- * third-party request, no layout shift, nothing to configure. General Sans
- * would have meant a manual Fontshare download and a slower first paint.
- */
-const display = Inter_Tight({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '700'],
-  variable: '--font-display',
-  display: 'swap',
-  // Danish copy leans on æ, ø and å.
-  preload: true,
-});
 
 const url = site.url;
 
@@ -70,7 +52,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#f4f1ec',
+  themeColor: '#f5f5f5',
   colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
@@ -104,7 +86,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="da" className={display.variable}>
+    <html lang="da">
       <body>
         <a href="#indhold" className="skip-link">
           Spring til indhold

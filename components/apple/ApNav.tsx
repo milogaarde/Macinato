@@ -71,7 +71,7 @@ export default function ApNav() {
         aria-label="Macinato — til forsiden"
         className="flex items-center"
       >
-        <Logo variant="light" height={15} />
+        <Logo variant="dark" height={15} />
       </Link>
 
       <nav aria-label="Primær">
