@@ -114,10 +114,10 @@
 .ap-cart-stage {
   top: 50%;
   left: 50%;
-  width: min(78vw, 26rem);
-  height: min(78vw, 26rem);
-  margin-left: calc(min(78vw, 26rem) / -2);
-  margin-top: calc(min(78vw, 26rem) / -2);
+  width: min(94vw, 46rem);
+  height: min(94vw, 46rem);
+  margin-left: calc(min(94vw, 46rem) / -2);
+  margin-top: calc(min(94vw, 46rem) / -2);
 }
 
 .ap-cart-stage img {
